@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Fake News Detector</title>
+<link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}">
+</head>
+<body>
+
+<nav>
+
+<h2>📰 Fake News Detector</h2>
+
+<div>
+
+<span>
+Welcome {{ username }}
+</span>
+
+<a href="/logout">
+Logout
+</a>
+
+</div>
+
+</nav>
+
+<div class="container">
+
+<form method="POST">
+
+<textarea
+name="claim"
+placeholder="Enter a news claim..."
+required>
+</textarea>
+
+<button type="submit">
+Verify Claim
+</button>
+
+</form>
+
+{% if result %}
+
+<div class="result">
+
+<h3>
+Verdict:
+{{ result.verdict }}
+</h3>
+
+<h3>
+Confidence:
+{{ result.confidence }}%
+</h3>
+
+<p>
+{{ result.reason }}
+</p>
+
+<h4>Sources</h4>
+
+<ul>
+
+{% for s in result.sources %}
+
+<li>{{ s }}</li>
+
+{% endfor %}
+
+</ul>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>
